@@ -28,15 +28,6 @@ servers:
      version: VERSION
 ```
 
-
-
-
-* NAMESERVER : Nom du serveur qui va être utilisé avec l’option --server. **Attention : **Le nom de chaque serveur doit être unique.
-* URL : URL utilisé pour accéder au serveur centreon. Le format est **[https://monserveurcentreon.fr/centreon](https://monserveurcentreon.fr/centreon)** et remplacez monserveurcentreon.fr par le FQDN ou l’IP de votre serveur. **Attention : **Pensez à mettre http si vous utilisez une URL non sécurisée.
-* LOGIN : Login que vous utilisez pour vous connecter sur votre serveur. **Attention : **Il faut absolument que cet utilisateur soit administrateur afin d’avoir les droits API.
-* PASSWORD : Mot de passe que vous utilisez pour vous connecter sur votre serveur.
-* Version : Version de l'API Centreon à utiliser (pour le Realtime uniquement)
-
 ### Paramètres obligatoires
 
 | Paramètre | Description | Exemple |
