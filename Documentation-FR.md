@@ -713,26 +713,38 @@ Après avoir rechargé votre shell, l’auto-completion devrait fonctionner.
 Voici quelques exemples pour vous familiariser avec des commandes de centctl :
 
 
-```
-#Ajouter un contact Paul au serveur SERVER1
-$ centctl add contact -f "Paul Allain" -l paul -p passPaul -e paul@mail.com --server SERVER1
+> Ajouter un contact Paul au serveur SERVER1
+> ```bash
+> centctl add contact -f "Paul Allain" -l paul -p passPaul -e paul@mail.com --server SERVER1
+> ```
 
-#Supprimer un contact de login paul sur le serveur SERVER1
-$ centctl delete -n paul --server SERVER1
+> Supprimer un contact de login paul sur le serveur SERVER1
+> ```bash
+> centctl delete -n paul --server SERVER1
+> ```
 
-#Pour voir en détail les informations d'un service du serveur SERVER1
-$ centctl show service -d service1 -n host13 --server SERVER1
+> Pour voir en détail les informations d'un service du serveur SERVER1
+> ```bash
+> centctl show service -d service1 -n host13 --server SERVER1
+> ```
 
-#Acquitter un service "service1" appartenant à l'hôte "host13" du serveur SERVER1
-$ centctl acknowledge service -d service1 -n host13 -c "acquittement par CLI" --server SERVER1
+> Acquitter un service "service1" appartenant à l'hôte "host13" du serveur SERVER1
+> ```bash
+> centctl acknowledge service -d service1 -n host13 -c "acquittement par CLI" --server SERVER1
+> ```
 
-#Importer des objets contenus dans le fichier createObject.csv au serveur SERVER1 et #exporter la configuration des pollers modifiés
-$ centctl import -f createObject.csv --server SERVER1 --apply
+> Importer des objets contenus dans le fichier createObject.csv au serveur SERVER1 et #exporter la configuration des pollers modifiés
+> ```bash
+> centctl import -f createObject.csv --server SERVER1 --apply
+> ```
 
-#Exporter la configuration du poller central du serveur SERVER1
-$ centctl export -n central --server SERVER1
+> Exporter la configuration du poller central du serveur SERVER1
+> ```bash
+> centctl export -n central --server SERVER1
+> ```
 
-#Lister en format YAML les services temps réel en état critique non acquitté du serveur #SERVER1
-$ centctl list realtimeService -s critical -v unhandled --output yaml --server serv_YPSI_20
-```
+> Lister en format YAML les services temps réel en état critique non acquitté du serveur #SERVER1
+> ```bash
+> centctl list realtimeService -s critical -v unhandled --output yaml --server serv_YPSI_20
+> ```
 
