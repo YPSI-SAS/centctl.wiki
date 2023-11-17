@@ -5,6 +5,102 @@ Centctl est un outil en ligne de commande permettant de contrôler des serveurs 
 Développé en Go, il permet d’exploiter une plateforme Centreon à Distance à partir d’un PC sous Windows, Linux ou MacOs sans installation particulière.
 
 
+# Fichier de configuration
+
+Le fichier de configuration contient l’ensemble des serveurs accessibles par l’outil centctl et l’option --server obligatoire pour l’ensemble des commandes. 
+
+Créez le fichier config.yaml à la racine du projet. 
+
+Pour déclarer un serveur, utilisez la syntaxe suivante en remplaçant les lettres capitales par vos valeurs :
+
+
+```yaml
+servers:
+   - server: "NAMESERVER"
+     url: "URL" 
+     login: "LOGIN"
+     password: "PASSWORD"
+     version: VERSION
+   - server: "NAMESERVER2"
+     url: "URL" 
+     login: "LOGIN"
+     password: "PASSWORD"
+     version: VERSION
+```
+
+
+
+
+* NAMESERVER : Nom du serveur qui va être utilisé avec l’option --server. **Attention : **Le nom de chaque serveur doit être unique.
+* URL : URL utilisé pour accéder au serveur centreon. Le format est **[https://monserveurcentreon.fr/centreon](https://monserveurcentreon.fr/centreon)** et remplacez monserveurcentreon.fr par le FQDN ou l’IP de votre serveur. **Attention : **Pensez à mettre http si vous utilisez une URL non sécurisée.
+* LOGIN : Login que vous utilisez pour vous connecter sur votre serveur. **Attention : **Il faut absolument que cet utilisateur soit administrateur afin d’avoir les droits API.
+* PASSWORD : Mot de passe que vous utilisez pour vous connecter sur votre serveur.
+* Version : Version de l'API Centreon à utiliser (pour le Realtime uniquement)
+
+### Paramètres obligatoires
+
+| Paramètre | Description | Exemple |
+| --- | --- | --- |
+| server | Nom du serveur qui va être utilisé avec l’option --server | monServeur |
+| url | URL Centreon | https://monserveurcentreon.fr/centreon |
+| login | Nom d'utilisateur API | user1 |
+| password | Mot de passe de l'utilisateur | P@s$w0rD |
+| version | Version API de Centreon à utiliser (Realtime uniquement) | v1 *OU* v2 |
+
+### Serveur par défaut
+Vous pouvez également définir un serveur par défaut afin de lancer CentCTL sans avoir besoin du paramètre `--server`.
+
+Pour cela ajoutez le paramètre `default: true` à la suite des paramètres du serveur que vous souhaitez mettre par défaut
+
+```yaml
+servers:
+   - server: "NAMESERVER"
+     url: "URL" 
+     login: "LOGIN"
+     password: "PASSWORD"
+     version: VERSION
+     default: true
+```
+
+### En cas de certificat auto-signé
+
+Ajoutez le paramètre `insecure: true` à la config du serveur concerné afin de skip la vérification du certificat auo-signé de votre serveur Centreon
+
+```yaml
+servers:
+   - server: "NAMESERVER"
+     url: "URL" 
+     login: "LOGIN"
+     password: "PASSWORD"
+     version: VERSION
+     insecure: true
+```
+
+### Paramètres en cas d'utlisation d'un Proxy
+
+Dans le cas où vous utilisez un proxy pour un des serveur, ajoutez `proxy` avec les paramètres suivants
+
+```yaml
+servers:
+   - server: "NAMESERVER"
+     url: "URL" 
+     login: "LOGIN"
+     password: "PASSWORD"
+     version: VERSION
+     proxy:
+      - httpURL: "URLProxy"
+      - httpsURL: "URLSProxy"
+      - user: "USERNAME"
+      - password: "PASSWORD" 
+```
+
+| Paramètre | Description | Exemple |
+| --- | --- | --- |
+| httpURL | Adresse et port de votre proxy en HTTP | http://proxy:1234 |
+| httpsURL | Adresse et port de votre proxy en HTTPS | https://proxy:1234 |
+| user | Nom d'utilisateur Proxy| user1 |
+| password | Mot de passe de l'utilisateur Proxy| P@s$w0rD |
+
 # Commandes
 
 Le tableau suivant inclut une courte description et la syntaxe générale pour chaque commande centctl :
@@ -240,7 +336,7 @@ show
    </td>
    <td><strong><em>--description ou -d</em></strong>
    </td>
-   <td><strong><em>Description du service à acquitter</em></strong>
+   <td><strong><em>Nom du service à acquitter</em></strong>
    </td>
   </tr>
   <tr>
@@ -344,7 +440,7 @@ show
   <tr>
    <td><strong><em>--description ou -d</em></strong>
    </td>
-   <td><strong><em>Description du service</em></strong>
+   <td><strong><em>Nom du service</em></strong>
    </td>
   </tr>
   <tr>
@@ -368,12 +464,18 @@ show
    </td>
   </tr>
   <tr>
-   <td>export
+   <td rowspan="2">export [typeObjet]
    </td>
-   <td><strong><em>--name ou -n</em></strong>
+   <td><strong><em>--all </em></strong>
    </td>
-   <td><strong><em>Nom du poller</em></strong>
+   <td><strong><em>Exporte tous les objets du type choisi (Exemple: host, contact, all) </em></strong>
    </td>
+     <tr>
+   <td><strong><em>--file ou -f</em></strong>
+   </td>
+   <td><strong><em>Définir le nom du fichier CSV de l'export</em></strong>
+   </td>
+  </tr>
   </tr>
   <tr>
    <td rowspan="2" >import
@@ -470,7 +572,7 @@ show
    </td>
    <td><strong><em>--description ou -d</em></strong>
    </td>
-   <td><strong><em>Description du service</em></strong>
+   <td><strong><em>Nom du service</em></strong>
    </td>
   </tr>
   <tr>
@@ -537,7 +639,7 @@ Les formats de sortie suivants sont pris en charge :
 
 
 
-## Exemple
+### Exemple
 
 Dans cet exemple, la commande suivante affiche les détails des contacts contenus dans le serveur Centreon SERVER1 formaté en YAML : 
 
@@ -548,40 +650,7 @@ $ centctl list contact --output yaml --server SERVER1
 
 
 
-# 
 
-
-# Fichier de configuration
-
-Le fichier de configuration contient l’ensemble des serveurs accessibles par l’outil centctl et l’option --server obligatoire pour l’ensemble des commandes. 
-
-Créez le fichier config.yaml à la racine du projet. 
-
-Pour déclarer un serveur, utilisez la syntaxe suivante en remplaçant les lettres capitales par vos valeurs :
-
-
-```
-servers:
-   - server: "NAMESERVER"
-     url: "URL" 
-     login: "LOGIN"
-     password: "PASSWORD"
-   - server: "NAMESERVER2"
-     url: "URL" 
-     login: "LOGIN"
-     password: "PASSWORD"
-```
-
-
-
-
-* NAMESERVER : Nom du serveur qui va être utilisé avec l’option --server. **Attention : **Le nom de chaque serveur doit être unique.
-* URL : URL utilisé pour accéder au serveur centreon. Le format est **[https://monserveurcentreon.fr/centreon](https://monserveurcentreon.fr/centreon)** et remplacez monserveurcentreon.fr par le FQDN ou l’IP de votre serveur. **Attention : **Pensez à mettre http si vous utilisez une URL non sécurisée.
-* LOGIN : Login que vous utilisez pour vous connecter sur votre serveur. **Attention : **Il faut absolument que cet utilisateur soit administrateur afin d’avoir les droits API.
-* PASSWORD : Mot de passe que vous utilisez pour vous connecter sur votre serveur.
-
-
-# 
 
 
 # Fichier csv
@@ -704,8 +773,7 @@ $ centctl completion >/etc/bash_completion.d/centctl
 
 Après avoir rechargé votre shell, l’auto-completion devrait fonctionner.
 
-
-# 
+ 
 
 
 # Exemples d’utilisation
