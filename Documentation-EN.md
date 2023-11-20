@@ -266,3 +266,156 @@ This table describe general syntax for each CentCTL commands with a short descri
   </tr>
 </table>
 
+# Output format
+
+CentCTL's output format by default is JSON
+To change the output format, add the flag `--output` with the wanted format
+
+
+## Syntax
+
+
+```
+centctl list [object] --output <output_format>
+```
+
+
+Supported output format are :
+
+
+<table>
+  <tr>
+   <td><strong>Format de sortie</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>--output json
+   </td>
+   <td>Set output format to JSON
+   </td>
+  </tr>
+  <tr>
+   <td>--output yaml
+   </td>
+   <td>Set output format to YAML
+   </td>
+  </tr>
+  <tr>
+   <td>--output text
+   </td>
+   <td>Set output format to text format
+   </td>
+  </tr>
+  <tr>
+   <td>--output csv
+   </td>
+   <td>Set output format to CSV
+   </td>
+  </tr>
+</table>
+
+
+
+### Example
+
+In this example, this command will list contacts from SERVER1 in YAML
+
+```
+$ centctl list contact --output yaml --server SERVER1
+```
+
+
+
+
+
+
+# CSV File
+
+Le fichier csv est utilisé lors de la commande centctl import. Il doit être placé à la racine du projet et obligatoirement porté l’extension .csv .
+
+CSV files are used with the `import` command to add Centreon objects. You can find CSV format for each object type in the [`exemple` folder of the project]("https://github.com/YPSI-SAS/centctl/tree/master/exemple")
+
+
+## Syntaxe
+
+
+Here the CSV syntax to import Contact, Hosts and Services
+
+```
+contact,full name,login,email,password,admin
+host,name,alias,IPaddress,templateHost,pollerName,hostGroup
+service,hostName,description,templateService
+```
+
+
+
+
+
+<table>
+  <tr>
+   <td><strong>Example</strong>
+   </td>
+   <td><strong>CSV Syntax</strong>
+   </td>
+  </tr>
+  <tr>
+   <td>A service
+   </td>
+   <td>service,HostTest,ServiceDescription,TemplateService
+   </td>
+  </tr>
+  <tr>
+   <td>An host member of an hostgroup
+   </td>
+   <td>host,HostTest,HostTest,127.0.0.1,TemplateHost,Central,group_test
+   </td>
+  </tr>
+  <tr>
+   <td>An host without hostgroup
+   </td>
+   <td>host,HostTest2,HostTest2,127.0.0.1,TemplateHost,Central,
+   </td>
+  </tr>
+  <tr>
+   <td>A contact with admin rights
+   </td>
+   <td>contact,Pierre Allain,pierre,pierreallain@mail.com,pierrepassword,admin
+   </td>
+  </tr>
+  <tr>
+   <td>A contact without admin rights
+   </td>
+   <td>contact,Paul Allain,paul,paulallain@mail.com,paulpassword,
+   </td>
+  </tr>
+</table>
+
+
+**WARNING :** When you add an host without hostgroup or a contact without admin rights, put a `,` at the end of the line 
+
+You can also add commantary to your CSV file. Example :
+
+
+```
+#I'm a commentary
+```
+
+
+## Examples
+
+In this example, this command will import described objects in the `createObject.csv` file on SERVER1 server and will apply config to concerned pollers with the `--apply` flag 
+
+```bash
+centctl import -f createObject.csv --server SERVER1 --apply
+```
+
+You can also export objects from a server and import this objects to another server with a one-line command
+This command will export all hosts from SERVER1 and import them directly to SERVER2
+
+```bash
+centctl --server SERVER1 export host --all | centctl --server SERVER2 import
+```
+
+
