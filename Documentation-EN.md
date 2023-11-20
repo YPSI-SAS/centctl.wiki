@@ -98,7 +98,7 @@ servers:
 | user | Proxy Username | user1 |
 | password | Proxy Password | P@s$w0rD |
 
-# Commandes
+# Commands
 
 This table describe general syntax for each CentCTL commands with a short description:
 
