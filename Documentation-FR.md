@@ -9,7 +9,13 @@ Développé en Go, il permet d’exploiter une plateforme Centreon à Distance �
 
 Le fichier de configuration contient l’ensemble des serveurs accessibles par l’outil centctl et l’option --server obligatoire pour l’ensemble des commandes. 
 
-Créez le fichier config.yaml à la racine du projet. 
+Créez le fichier config.yaml à la racine du projet puis renseignez le path complet du fichier dans la variable d'environnement `CENTCTL_CONF`
+
+Exemple sur Linux:
+```bash
+export CENTCTL_CONF=/home/mister/centctl/centctl.yaml
+```
+
 
 Pour déclarer un serveur, utilisez la syntaxe suivante en remplaçant les lettres capitales par vos valeurs :
 
