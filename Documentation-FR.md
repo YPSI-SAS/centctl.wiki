@@ -173,7 +173,7 @@ Le tableau suivant inclut une courte description et la syntaxe générale pour c
    </td>
    <td>centctl export [options]
    </td>
-   <td>Exporte la configuration d’un poller
+   <td>Exporte les objets Centreon au format CSV
    </td>
   </tr>
   <tr>
