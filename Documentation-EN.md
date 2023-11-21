@@ -461,3 +461,38 @@ Then reload your shell
 
 CenCTL auto-completion is now set !
 
+# Command Examples
+
+Here some CentCTL commands examples:
+
+
+> Create "paul" user on SERVER1
+> ```bash
+> centctl add contact -f "Paul Allain" -l paul -p passPaul -e paul@mail.com --server SERVER1
+> ```
+
+> Delete "paul" user from SERVER1
+> ```bash
+> centctl delete -n paul --server SERVER1
+> ```
+
+> Show hosts13's service1 configuration from SERVER1
+> ```bash
+> centctl show service -d service1 -n host13 --server SERVER1
+> ```
+
+> Acknowledge hosts13's service1 with a commentary from SERVER1
+> ```bash
+> centctl acknowledge service -d service1 -n host13 -c "acquittement par CLI" --server SERVER1
+> ```
+
+> Import Centreon objects from "createObject.csv" file to SERVER1
+> ```bash
+> centctl import -f createObject.csv --server SERVER1 --apply
+> ```
+
+> Show in YAML unacknowledged services in Critical status from serv_YPSI_20 server
+> ```bash
+> centctl list realtimeService -s critical -v unhandled --output yaml --server serv_YPSI_20
+> ```
+
