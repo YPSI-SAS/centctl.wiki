@@ -322,8 +322,8 @@ Supported output format are :
 
 In this example, this command will list contacts from SERVER1 in YAML
 
-```
-$ centctl list contact --output yaml --server SERVER1
+```bash
+centctl list contact --output yaml --server SERVER1
 ```
 
 
@@ -418,4 +418,46 @@ This command will export all hosts from SERVER1 and import them directly to SERV
 centctl --server SERVER1 export host --all | centctl --server SERVER2 import
 ```
 
+# Use auto-completion
+
+
+## Install bash-completion
+
+Install bash-completion with the next command
+
+> For Debian/Ubuntu:
+> ```bash
+> apt-get install bash-completion
+> ```
+
+> For RHEL:
+> ```bash
+> yum install bash-completion
+> ```
+
+This command create `/usr/share/bash-completion/bash_completion` script. You need to add this script on your `~/.bashrc` file with the next line:
+
+```bash
+source /usr/share/bash-completion/bash_completion
+```
+
+Reload you shell and check if bash-completion is correctly installed with this command
+
+```bash
+type _init_completion. 
+```
+
+
+
+## Enable CentCTL auto-completion
+
+Generate the CentCTL auto-completion script in the /etc/bash_completion.d folder with this command:
+
+```bash
+centctl completion >/etc/bash_completion.d/centctl
+```
+
+Then reload your shell
+
+CenCTL auto-completion is now set !
 
