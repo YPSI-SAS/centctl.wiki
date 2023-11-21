@@ -32,7 +32,7 @@ servers:
 
 ### Mandatory parameters
 
-| Paramètre | Description | Exemple |
+| Parameter | Description | Example |
 | --- | --- | --- |
 | server | Server's name which will be use with --server flag | myServer |
 | url | URL Centreon | https://monserveurcentreon.fr/centreon |
@@ -91,7 +91,7 @@ servers:
       - password: "PASSWORD" 
 ```
 
-| Parameter| Description | Example |
+| Parameter | Description | Example |
 | --- | --- | --- |
 | httpURL | Proxy's IP address and port in HTTP | http://proxy:1234 |
 | httpsURL | Proxy's IP address and port in HTTPS | https://proxy:1234 |
@@ -275,7 +275,7 @@ To change the output format, add the flag `--output` with the wanted format
 ## Syntax
 
 
-```
+```bash
 centctl list [object] --output <output_format>
 ```
 
@@ -343,7 +343,7 @@ CSV files are used with the `import` command to add Centreon objects. You can fi
 
 Here the CSV syntax to import Contact, Hosts and Services
 
-```
+```csv
 contact,full name,login,email,password,admin
 host,name,alias,IPaddress,templateHost,pollerName,hostGroup
 service,hostName,description,templateService
