@@ -803,11 +803,6 @@ Voici quelques exemples pour vous familiariser avec des commandes de centctl :
 > centctl import -f createObject.csv --server SERVER1 --apply
 > ```
 
-> Exporter la configuration du poller central du serveur SERVER1
-> ```bash
-> centctl export -n central --server SERVER1
-> ```
-
 > Lister en format YAML les services temps réel en état critique non acquitté du serveur #SERVER1
 > ```bash
 > centctl list realtimeService -s critical -v unhandled --output yaml --server serv_YPSI_20
