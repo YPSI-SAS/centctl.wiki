@@ -753,7 +753,7 @@ Rechargez votre shell et v√©rifiez que bash-completion est correctement install√
 
 
 ```
-$ type _init_completion. 
+$ type _init_completion
 ```
 
 
