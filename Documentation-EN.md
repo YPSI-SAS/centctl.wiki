@@ -91,7 +91,7 @@ servers:
       - password: "PASSWORD" 
 ```
 
-| Paramètre | Description | Exemple |
+| Parameter| Description | Example |
 | --- | --- | --- |
 | httpURL | Proxy's IP address and port in HTTP | http://proxy:1234 |
 | httpsURL | Proxy's IP address and port in HTTPS | https://proxy:1234 |
