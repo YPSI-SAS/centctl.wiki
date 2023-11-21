@@ -444,7 +444,7 @@ source /usr/share/bash-completion/bash_completion
 Reload you shell and check if bash-completion is correctly installed with this command
 
 ```bash
-type _init_completion. 
+type _init_completion
 ```
 
 
